@@ -22,6 +22,11 @@ updates:
   # exactly the case that deserves a human look.
   - package-ecosystem: pip
     directory: "/"
+    # Without this the pip ecosystem also picks up requirements/ci.txt and
+    # rewrites it with pip-compile, which drops the Python-version-gated pins
+    # (pip-audit among them, see #24). That lock belongs to the uv entry below.
+    exclude-paths:
+      - "requirements/**"
     schedule:
       interval: weekly
     cooldown:
